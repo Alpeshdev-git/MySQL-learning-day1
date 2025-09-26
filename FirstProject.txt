@@ -1,0 +1,160 @@
+create database Cdac;
+
+use cdac;
+
+
+
+create table salesman(sid int,
+ name varchar(20),
+city varchar(20),
+ experinece int);
+
+
+insert into salesman (sid,name,city,experinece) values
+(10,"rajesh","Mumbai",5),
+(11,"seema","Pune",8) ,
+(12,"shailesh","nagpur",7),
+(13,"rakhi","pune",2);
+
+
+create table Customer(Custid int,
+ name varchar(20),
+location varchar(20));
+
+
+
+insert into Customer (Custid,name,location) values
+   (2,"ganesh","pune"),
+   (3,"kishor","kothrud"),
+    (4,"priya,"aundh");
+ 
+
+
+create table Vehicle(Vid int,
+ name varchar(20),
+price int,
+discount int,
+  milage int,
+ details varchar(30));
+1)
+
+insert into vehicle (vid,name,price,discount,milage,details) values
+ (3,"yamaha",160000,5,70,"studrdy milage 30"),
+  (4,"i-10",30000,8,18,"small and good"),
+  (5,"wagnar",250000,10,25,"good milage car"),
+  (6,"hero slpender",75000,9,25,"best bike"),
+  (7,"royal enfield",19000,5,40,"A royal bike");
+
+
+2)
+select name 
+from salesman
+where city="pune";
+
+
+3)
+delete 
+from customer
+where location="pimpari";
+
+4)
+insert into customer (custid,name,location) values
+ (5,"geeta","Pimpari"),
+(6,"raj","aundh"),
+(7,"yash","aundh");
+
+5)
+delete 
+from customer
+where location ="aundh" and name="Priya";
+
+6)
+select * 
+from vehicle
+where name="royal enfield";
+
+7)
+select *
+ from vehicle
+where milage>=35;
+
+8)
+update vehicle
+set price=80000
+where price=75000;
+
+9)
+select * 
+from vehicle
+where name="i-10";
+
+10)
+select vid,name,price,details,price-discount "total price"
+from vehicle;
+
+
+11)
+select * 
+from vehicle
+where price<=100000;
+
+12)select * 
+from salesman 
+where experience >5;
+
+
+
+13)
+
+create table employee 
+(eno int,
+ ename varchar(20),
+   basic int,
+incentives int);
+
+insert into Employee (eno,ename,basic,incentives) values
+ (1,"Rajesh",20000,1500),
+ (2,"sarita",25000,1000),
+(3,"meera",15000,3000),
+(4,"jitesh",30000,500),
+(5,"ramesh",12000,3000);
+
+
+select * 
+from employee
+where basic>15000;
+
+
+14)
+update employee
+set incentives =1000
+where ename="Jitesh";
+
+
+15)
+select *, basic +(incentives*5)/1000 total
+from employee
+where basic<20000;
+
+16)
+insert into employee (eno,ename,basic) values
+(20,"ajay",16000);
+
+
+17)
+delete from employee
+where ename="meera";
+
+18)
+update employee
+set basic=60000
+where ename="Ramesh";
+
+
+------------------------------------------------------------------------------------------------------------
+
+19)
+
+select ename,empno,deptno
+from emp
+where mgr=7698;
